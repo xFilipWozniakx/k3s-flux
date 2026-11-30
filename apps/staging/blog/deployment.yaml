@@ -143,7 +143,7 @@ spec:
         # shared files 
         - name: shared-files
           persistentVolumeClaim: 
-            claimName: php-code-pvc-07a5012
+            claimName: php-code-pvc-2ba624f
         - name: logs
           persistentVolumeClaim: 
             claimName: logs-pvc
