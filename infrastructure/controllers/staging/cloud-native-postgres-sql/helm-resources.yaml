@@ -1,0 +1,54 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: cloudnative-pg
+spec:
+  interval: 1h
+  type: default 
+  url: https://cloudnative-pg.github.io/charts
+
+--- 
+apiVersion: source.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata: 
+  name: cnpg-controller-manager
+spec:
+  interval: 1h
+  timeout: 5m
+  # HelmChartTemplateSpec
+  chart:
+    kind: HelmChart
+    spec:
+      chart: cloudnative-pg
+      # version: '0.29.x' could , but it defaults to the latest version of the chart.
+      sourceRef:
+        kind: HelmRepository
+        name: cloudnative-pg
+      valuesFiles:
+        - kind: ConfigMap 
+          name: cnpg-values
+          valuesKey: cnpg-values-no-monitoring
+          optional: false 
+  install:
+    crds: Create
+    strategy: 
+      name: RemediateOnFailure
+    remediation: 
+      retires: 3 
+  upgrade:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+    cleanupOnFail: true 
+  uninstall: 
+    keepHistory: true 
+  test:
+    enable: true
+  rollback: 
+    cleanupOnFail: true 
+  driftDetection:
+    mode: enabled
+    ignore:
+    - paths: ["/spec/replicas"]
+      target:
+        kind: Deployment
