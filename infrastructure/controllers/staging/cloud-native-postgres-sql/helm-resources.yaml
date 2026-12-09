@@ -38,13 +38,10 @@ spec:
     crds: CreateReplace
     remediation:
       retries: 3
-    cleanupOnFail: true 
   uninstall: 
     keepHistory: true 
   test:
     enable: true
-  rollback: 
-    cleanupOnFail: true 
   driftDetection:
     mode: enabled
     ignore:
