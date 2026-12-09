@@ -12,6 +12,11 @@ kind: HelmRelease
 metadata: 
   name: cnpg-controller-manager
 spec:
+  valuesFrom:
+  - kind: ConfigMap 
+    name: cnpg-values
+    valuesKey: "cnpg-values-no-monitoring.yaml"
+    optional: false
   interval: 1h
   timeout: 5m
   # HelmChartTemplateSpec
@@ -23,11 +28,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: cloudnative-pg
-      valuesFrom:
-        - kind: ConfigMap 
-          name: cnpg-values
-          valuesKey: "cnpg-values-no-monitoring.yaml"
-          optional: false 
+
   install:
     crds: Create
     strategy:
