@@ -6,7 +6,7 @@ kind: ConfigMap
 metadata: 
   name: cnpg-values
 data: 
-  cnpg-values-no-monitoring: | 
+  cnpg-values-no-monitoring.yaml: | 
 
     # Copyright © contributors to CloudNativePG, established as
     # CloudNativePG a Series of LF Projects, LLC.

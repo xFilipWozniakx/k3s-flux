@@ -26,12 +26,10 @@ spec:
       valuesFiles:
         - kind: ConfigMap 
           name: cnpg-values
-          valuesKey: cnpg-values-no-monitoring
+          valuesKey: cnpg-values-no-monitoring.yaml
           optional: false 
   install:
     crds: Create
-    strategy: 
-      name: RemediateOnFailure
     remediation: 
       retires: 3 
   upgrade:
