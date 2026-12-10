@@ -12,13 +12,7 @@
 - [x] homarr ( local )
 - [x] linkding ( local )
 - [x] ntfy
-  - [ ] smtp-server
-  - [ ] Web-push support
-  - [ ] metrics
 - [x] audiobookshelf ( local )
 - [x] few custom apps for my homarr dashboard: 
 - [x] mini bitcoin dashboard ( hand made )
-- [x] nfs-server 
-
-- [ ] matrix chat server
-- [ ] photo sychronizer of my own creation, made in python3 sync android phone with my server.
+- [x] photo sychronizer of my own creation, made in python3 sync android phone with my server.

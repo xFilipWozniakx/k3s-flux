@@ -88,4 +88,3 @@ spec:
   resources:
     requests:
       storage: 2.5Gi
-

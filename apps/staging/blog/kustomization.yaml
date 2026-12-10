@@ -2,14 +2,22 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: blog
 resources:
+  # image cfgs
   - cfgs-nginx-new.yaml
   - cfgs-phpfpm.yaml
+  # php-fpm hardened
+  - dhi-io-secret.yaml
+  # backup creation 
+  - aes-256-cgm.yaml
+  # php code encryption
+  - age-php-code.yaml
+  # resources 
   - deployment.yaml
   - pvc.yaml
   - namespace.yaml
   - service.yaml
-  - dhi-io-secret.yaml
-  - aes-256-cgm.yaml
-  - actions-runner-scale-set
+  # build / backup 
   - pre-creation
-  - age-php-code.yaml
+  # runners access control
+  - role-binding-runner-sa.yaml
+  

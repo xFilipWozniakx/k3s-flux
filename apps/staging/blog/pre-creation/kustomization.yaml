@@ -2,5 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: blog
 resources:
-  - image-pull-secret.yaml
+  #- image-pull-secret.yaml # testing if needed #to be deleted after next workflow run
+  
+  # flux+k3s write to modify deployment.yaml 
   - pat-repo-write-read.yaml

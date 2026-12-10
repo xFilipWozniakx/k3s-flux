@@ -1,0 +1,5 @@
+# access control for scale-set-actions-runner
+apiVersion: v1 
+kind: ServiceAccount
+metadata:
+  name: php-pvc-update
