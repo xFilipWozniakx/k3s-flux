@@ -7,5 +7,5 @@ resources:
   - hrr-rss.yaml 
   - token-php-blog.yaml
   - namespace.yaml
-  - rbac-sa-role-binding.yaml 
+  - service-account.yaml 
 
