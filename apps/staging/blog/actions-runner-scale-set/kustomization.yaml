@@ -1,9 +1,10 @@
 # /data/k3s+flux/apps/staging/blog/actions-runner-scale-set/kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: blog
+namespace: blog-runners
 resources:
   - hr-rss.yaml
   - hrr-rss.yaml 
   - token-php-blog.yaml
+  - namespace.yaml
 

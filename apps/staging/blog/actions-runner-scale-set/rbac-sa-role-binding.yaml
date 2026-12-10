@@ -1,0 +1,44 @@
+# access control for scale-set-actions-runner
+apiVersion: v1 
+kind: ServiceAccount
+metadata:
+  name: php-pvc-update
+  namespace: blog-runners
+--- 
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: blog-php-pvc-update
+  namespace: blog 
+rules:
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["get", "list", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get","list"] 
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get","list","delete","create","patch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get","list","delete","create"]
+--- 
+apiVersion: rbac.authorization.k8s.io/v1 
+kind: RoleBinding 
+metadata:
+  name: update-php-blog
+  namespace: blog 
+subjects:
+  - kind: "ServiceAccount"
+    name: "php-pvc-update" # case sensitive 
+    namespace: blog-runners 
+roleRef: 
+  apiGroup: "rbac.authorization.k8s.io"
+  kind: Role
+  name: blog-php-pvc-update # this must match the name of the Role or ClusterRole you wish to bind to
+
+
+
+
+

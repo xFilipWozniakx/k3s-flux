@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: gha-runner-scale-set
-      version: '0.15.1'
+      version: '0.15.x'
       sourceRef:
         kind: HelmRepository
         name: actions-runner-scale-set
@@ -27,6 +27,7 @@ spec:
         kind: Deployment
   
   values:
+    # PAT to access runners-repo-scoped 
     githubConfigUrl: "https://github.com/xFilipWozniakx/blog-php-code"
     githubConfigSecret: php-ar-secret
     # github_token: LITERAL_VALUE if mixed up causes errors 
