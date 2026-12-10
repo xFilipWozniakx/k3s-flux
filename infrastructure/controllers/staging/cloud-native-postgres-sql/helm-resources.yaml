@@ -19,12 +19,11 @@ spec:
     optional: false
   interval: 1h
   timeout: 5m
-  # HelmChartTemplateSpec
   chart:
     kind: HelmChart
     spec:
       chart: cloudnative-pg
-      # version: '0.29.x' could , but it defaults to the latest version of the chart.
+      version: '0.29.x' # lets only upgrade minor version with flux, and major with renovate with pull request
       sourceRef:
         kind: HelmRepository
         name: cloudnative-pg
