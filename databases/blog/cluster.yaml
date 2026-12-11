@@ -1,0 +1,22 @@
+# later on, when i'll scrach further into cnpg, remember to update with catalog structure
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: blog-postgresql
+spec:
+  instances: 3
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+    major: 19
+
+  bootstrap: 
+    initdb:
+      database: app
+      owner: app
+
+  storage:
+    size: 1Gi
+    # not necessairly do i have to mention but... 
+    storageClass: local-path
