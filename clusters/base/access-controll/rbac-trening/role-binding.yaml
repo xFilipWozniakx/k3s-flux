@@ -1,0 +1,15 @@
+# schema
+apiVersion: rbac.authorization.k8s.io/v1 
+kind: RoleBinding 
+metadata:
+  name: read-pods-and-configs
+  namespace: blog 
+subjects:
+  - kind: "ServiceAccount"
+    name: "test-entitie" # case sensitive 
+    apiGroup: ""
+    namespace: blog 
+roleRef: 
+  apiGroup: ""
+  kind: Role
+  name: read-pods-and-configs # this must match the name of the Role or ClusterRole you wish to bind to
