@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pre-build-container
+  namespace: blog 
+spec:
+  containers:
+  - image: alpine
+    name: pre-build
+    restartPolicy: Never
+    command: 
+      - sh 
+      - -c 
+      - | 
+        mkdir /logs-prep/php && mkdir /logs-prep/nginx && 
+        chown 10001:10001 /logs-prep/nginx && 
+        chmod 0700 /logs-prep/nginx && 
+        chown 65532:65532 /logs-prep/php &&
+        chmod 0700 /logs-prep/php
+
+    volumeMounts: 
+      - name: logs-pvc
+        mountPath: /logs-prep
+  volumes:
+    - name: logs-pvc 
+      persistentVolumeClaim: 
+        claimName: logs-pvc
