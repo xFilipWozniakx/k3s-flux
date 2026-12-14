@@ -11,6 +11,11 @@
       "matchManagers": ["kubernetes"],
       "matchFileNames": ["**/gotk-components.yaml"],
       "enabled": false
+    },
+    {
+      "matchManagers": ["kubernetes"],
+      "matchFileNames": ["databases/image-catalog-cnpg.yaml"],
+      "enabled": false
     }
   ]
 }
