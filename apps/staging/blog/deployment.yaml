@@ -64,7 +64,7 @@ spec:
               mountPath: /var/www/media
 
         - name: php-fpm
-          image: dhi.io/php:8.5.12-fpm
+          image: ghcr.io/xfilipwozniakx/php-fpm-dhi-8.6:1.0.0
           securityContext:
             runAsNonRoot: true 
             runAsUser: 65532 

@@ -4,7 +4,7 @@ namespace: blog
 resources:
   # image cfgs
   - cfgs-nginx-new.yaml
-  - cfgs-phpfpm.yaml
+  - cfgs-phpfpm-new.yaml 
   # php-fpm hardened
   - dhi-io-secret.yaml
   # backup creation 
