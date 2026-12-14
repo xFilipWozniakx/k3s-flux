@@ -4,3 +4,4 @@ namespace: blog-database
 resources:
   - namespace.yaml
   - cluster.yaml
+  - dump-object.yaml

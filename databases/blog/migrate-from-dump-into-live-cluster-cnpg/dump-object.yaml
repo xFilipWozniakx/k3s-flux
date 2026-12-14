@@ -1,0 +1,31 @@
+# was used to perform migration from file db.dump into live cluster 
+# worked fine with its restore-job.yaml
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: blog-restore-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: "local-path"
+  hostPath:
+    path: "/home/superuser/migration"
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: blog-restore-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path"
+  volumeName: blog-restore-pv
+  resources:
+    requests:
+      storage: 1Gi 
+

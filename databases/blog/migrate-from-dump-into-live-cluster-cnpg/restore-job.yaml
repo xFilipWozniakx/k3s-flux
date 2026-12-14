@@ -1,0 +1,52 @@
+#
+# this job does migration / restore to current db that is in use in this name space 
+# from local file located at its pvc 
+#
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: blog-database-restore
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: restore
+          image: postgres:19
+          command:
+            - pg_restore
+          args:
+            - --exit-on-error
+            - --verbose
+            - --no-owner
+            - --no-acl
+            - --dbname=app
+            - /backup/blog.dump
+          env:
+            - name: PGHOST
+              value: blog-postgresql-rw
+            - name: PGPORT
+              value: "5432"
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: blog-postgresql-app
+                  key: username
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: blog-postgresql-app 
+                  key: password
+            - name: PGSSLMODE
+              value: require
+          volumeMounts:
+            - name: backup
+              mountPath: /backup
+              readOnly: true
+      volumes:
+        - name: backup
+          persistentVolumeClaim:
+            claimName: blog-restore-pvc
+            readOnly: true
