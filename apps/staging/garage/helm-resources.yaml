@@ -1,0 +1,70 @@
+# i could not get garage to install its crds, so i did it manually 
+# might cause errors at upgrades
+
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: garage
+spec:
+  interval: 1h
+  type: default 
+  url: https://garagehq.deuxfleurs.fr/_helm
+--- 
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: garage-s3
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: garage
+      version: "0.10.x"
+      sourceRef:
+        kind: HelmRepository
+        name: garage
+      interval: 1h
+  values: 
+    garage: 
+      singleNode: true
+      noClusterRole: true
+    serviceAccount: 
+      create: false
+      name: garage-s3
+    kubernetesSkipCrd: true
+
+    # api addresses
+    s3:
+      api:
+        bindAddr: "[::]:3900"
+        region: "garage"
+        rootDomain: ".s3.garage.tld"
+      web:
+        bindAddr: "[::]:3902"
+        rootDomain: ".web.garage.tld"
+        index: "index.html"
+    admin:
+      apiBindAddr: "[::]:3903"
+      enabled: true 
+
+    # storage 
+    persistence:
+      enabled: true
+      meta:
+        storageClass: "local-path-retain"
+        size: 100Mi
+      data:
+        storageClass: "local-path-retain"
+        size: 1Gi
+
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  driftDetection:
+    mode: enabled
+    ignore:
+    - paths: ["/spec/replicas"]
+      target:
+        kind: Deployment
+

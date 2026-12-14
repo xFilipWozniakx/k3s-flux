@@ -1,13 +1,26 @@
 # schema
 apiVersion: rbac.authorization.k8s.io/v1 
-kind: Role 
+kind: Role
 metadata:
   name: pod-reader
   namespace: blog
 rules:  
-  - apiGroups: [""] 
-    resources: ["pods"]
-    verbs: ["get", "watch", "list"]
-  - apiGroups: [""]
-    resources: ["configmaps"]
-    verbs: ["get", "list", "watch"]
+  - apiGroups: [""] # which group 
+    resources: ["pods"] # which exact resource 
+    verbs: ["get", "watch", "list"] # whats allowed 
+---
+# another good example if i need to allow one resource access cluster scope 
+# resource, but since it imposes security risk, 
+# i can limit it to surten group of resources f.ex their own crds like in here.
+apiVersion: rbac.authorization.k8s.io/v1 
+kind: ClusterRole 
+metadata:
+  name: crds-managment
+rules:
+  - apiGroups: ["apiextensions.k8s.io"]  # from which group 
+    resources: ["CustomResourceDefinition"] # which resource 
+    resourceNames: ["garagenodes.deuxfleurs.fr"] # which resources rule is limited to 
+    verbs: ["get","list","watch", "create","update","patch","delete",] # verbs 
+## may be that it wouldnt work as i expected and instead i would have to use 
+##   ValidatingAdmissionPolicy 
+##   ValidatingAdmissionPolicyBinding
