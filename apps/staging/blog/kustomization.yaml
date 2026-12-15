@@ -5,11 +5,9 @@ resources:
   # image cfgs
   - cfgs-nginx-new.yaml
   - cfgs-phpfpm-new.yaml 
-  # php-fpm hardened
-  - dhi-io-secret.yaml
-  # backup creation 
+  # backup creation php-code 
   - aes-256-cgm.yaml
-  # php code encryption
+  # php code encryption 
   - age-php-code.yaml
   # resources 
   - deployment.yaml
@@ -20,4 +18,3 @@ resources:
   - pre-creation
   # runners access control
   - role-binding-runner-sa.yaml
-  

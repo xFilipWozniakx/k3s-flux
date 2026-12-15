@@ -4,4 +4,5 @@ namespace: blog-database
 resources:
   - namespace.yaml
   - cluster.yaml
-  - dump-object.yaml
+  # token to communicate with garage bucket for my backups  
+  - s3-secret.yaml
