@@ -6,3 +6,5 @@ resources:
   - namespace.yaml
   - access-control.yaml
   - crds-garage.yaml
+  - ingress.yaml 
+  - service.yaml

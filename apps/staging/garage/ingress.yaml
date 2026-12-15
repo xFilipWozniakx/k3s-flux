@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: garage-ingress
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: garage.filipwozniak.org 
+      http:
+        paths:
+          - backend: 
+              service:
+                name: garage-web-admin
+                port:
+                  number: 8083
+            path: /
+            pathType: Prefix
+
