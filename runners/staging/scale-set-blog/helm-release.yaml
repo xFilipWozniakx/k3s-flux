@@ -1,9 +1,8 @@
 # /data/k3s+flux/apps/staging/blog/actions-runner-scale-set/hrr-rss.yaml
-
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: actions-runner-scale-set
+  name: gha-scale-set-blog
 spec:
   interval: 1h
   chart:

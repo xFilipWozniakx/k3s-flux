@@ -1,4 +1,4 @@
-# /data/k3s+flux/apps/staging/blog/actions-runner-scale-set/hr-rss.yaml 
+# base helm repo for actions-runner-scale-set
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
@@ -7,6 +7,3 @@ spec:
   interval: 1h
   type: oci
   url: oci://ghcr.io/actions/actions-runner-controller-charts
-
-
-
