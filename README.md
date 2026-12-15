@@ -92,6 +92,7 @@ The cluster hosts a collection of self-hosted services and custom applications.
 
 | Application | Description |
 |---|---|
+| [Garage](https://garagehq.deuxfleurs.fr/) | Self-hosted S3-compatible object storage |
 | [CalendarIT](https://github.com/Richy1989/calendarIT) | Self-hosted calendar |
 | [Personal Blog](https://github.com/xFilipWozniakx/blog-php-code) | Custom PHP blog application |
 | [Homarr](https://homarr.dev/) | Personal dashboard |
