@@ -1,0 +1,22 @@
+apiVersion: v1
+data:
+    ACCESS_KEY_ID: ENC[AES256_GCM,data:4CJ5nQyy/N+KF7oOBW6YEJHxe9Q5EUDSi8v94LFQCTlZhKNb,iv:xfNyp6cEIpED1cFM4IqNpP2gm3TLKC/PoEOIovCEugI=,tag:JRGwpzsFDIpvMfhZ+8ZxrA==,type:str]
+    ACCESS_SECRET_KEY: ENC[AES256_GCM,data:I/PlU6PS8PpfnNN3b1xQBdL++aNSzFtIKhB0IPLQJN40UAfiB1nqV41uC5RWXTSBJcaHdjZ/V/LkZHx8pS+xqStSLuusVPmM2ud4GzOmn/8ltOwa4l5KXA==,iv:KQYRKGiFGMUnH7zZwYpNS5rspa6qudLsWHKrQWpi7yw=,tag:jJFuRSTtSMH49Rbwuqrf7A==,type:str]
+kind: Secret
+metadata:
+    name: s3-creds
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBlblpFbEdwSmlHdWRCcC9s
+            UXAzNkM3RXdYYkNDSlBKcVRmV1QwTFdIRFVZClJqVVVqSDVybDZJRTVHYStnenU2
+            OU50N0ZJOWRSMlRSdEpvWG04WFdMTGMKLS0tIG5RL0Q5VzNCaDYyUjlsdmtqUnVW
+            SU5OUnB0dmYxdFRpSHl2SEk5ejhhL28KdxDVa2VGBnMh8S+EcBzw1AbFOlpvZuzT
+            DQr9G2Idkl0XzUCG+xLFM0acpNBcDrl8ceatB47fz9EugocFoZ3osg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age183ykmjvkndr0mps307aj9c200mrj30ga35cf6wwud53vypvlza8sa2pyu4
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-16T12:11:00Z"
+    mac: ENC[AES256_GCM,data:Bauxv0nEm35NgtIHydzg9I3yhxLJPoq4mjuiOSc41YM93DT7PTZxlsmG18nB5yFI9sb99bZ+czs88Yr9Tj35HYXBdZKsNCLirT9ChUjE2cBsrCadcD5xHrI2Lq73O2hyXgLBgzoKHVllHtrcm9D1tvonh8Yba2p9x7VpXNTlkDg=,iv:uBrpMg9OOzfs3Ld8k7h3MnDDeTwEPsKl9YDPin68ztQ=,tag:Gbz75ycwPp/sroos/ohGIQ==,type:str]
+    version: 3.13.3
