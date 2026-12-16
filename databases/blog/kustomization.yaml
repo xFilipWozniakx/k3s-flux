@@ -5,4 +5,5 @@ resources:
   - namespace.yaml
   - cluster.yaml
   # token to communicate with garage bucket for my backups  
-  - s3-secret.yaml
+  - s3-creds.yaml
+  - object-store.yaml

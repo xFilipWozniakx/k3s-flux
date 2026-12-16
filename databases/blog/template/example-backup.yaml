@@ -1,0 +1,67 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: example
+spec:
+  instances: 3
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+    major: 19
+
+  # takes extra CRD to work 
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true 
+      parameters: 
+        # name of objectStore object 
+        barmanObjectName: s3-store 
+        
+  # db configs
+  bootstrap: 
+    initdb:
+      database: app
+      owner: app
+
+  storage:
+    size: 1Gi
+    # not necessairly do i have to mention but... 
+    storageClass: local-path
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Backup
+metadata:
+  name: initial-backup
+  namespace: # has to be in the same namespace as cluster and must be watched by operator
+spec:
+  cluster:
+    name: blog-postgresql
+
+  # has to be there
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: s3-store
+spec:
+  configuration:
+    # name of the bucket after s3 
+    destinationPath: s3://blog-pgsql/
+    endpointURL: http://garage-s3.garage.svc.cluster.local:3900
+    s3Credentials:
+      accessKeyId:
+        # name of secret and its key 
+        name: s3-creds 
+        key: ACCESS_KEY_ID
+
+      # name of secret and its key 
+      secretAccessKey:
+        name: s3-creds 
+        key: ACCESS_SECRET_KEY
+    wal:
+      compression: gzip
+
