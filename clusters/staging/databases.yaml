@@ -11,7 +11,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./databases
-  prune: false
+  prune: true
   decryption:
     provider: sops
     secretRef:
