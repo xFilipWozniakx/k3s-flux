@@ -12,7 +12,7 @@ spec:
 
   # takes extra CRD to work 
   plugins:
-    - name: barman-cloud-cloudnative-pg.io 
+    - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true 
       parameters: 
         barmanObjectName: s3-store 
