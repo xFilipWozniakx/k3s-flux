@@ -10,6 +10,11 @@ spec:
     kind: ClusterImageCatalog
     name: postgresql-minimal-trixie
     major: 19
+  plugins:
+    - name: barman-cloud-cloudnative-pg.io 
+      isWALArchiver: true 
+      parameters: 
+        barmanObjectName: s3-store 
 
   bootstrap: 
     initdb:
