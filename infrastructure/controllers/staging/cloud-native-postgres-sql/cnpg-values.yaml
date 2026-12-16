@@ -104,7 +104,7 @@ data:
       # for all the available options.
       
       data: {
-        WATCH_NAMESPACE: blog-database 
+        WATCH_NAMESPACE: blog-database,cnpg-system
       }
       
       # INHERITED_ANNOTATIONS: categories
@@ -317,7 +317,7 @@ data:
                 description: "Maximum duration of a transaction in seconds"
 
         backends_waiting:
-          query: |
+          query: 
             SELECT pg_catalog.count(*) AS total
             FROM pg_catalog.pg_locks blocked_locks
             JOIN pg_catalog.pg_locks blocking_locks
