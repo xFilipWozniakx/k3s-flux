@@ -18,7 +18,7 @@ spec:
         - name: dhi-io-creds
       containers:
         - name: nginx
-          securitycontext:
+          securityContext:
             runAsNonRoot: true
             runAsUser: 10001
             runAsGroup: 10001
@@ -74,7 +74,6 @@ spec:
               drop: 
                 - ALL 
 
-          replicas: 1 
           volumeMounts:
             - name: shared-files
               mountPath: /var/www/blog
@@ -107,7 +106,7 @@ spec:
               mountPath: /var/www/media
           # env variables to communicate with pgsql 
           envFrom:
-            secretRef:
+            - secretRef:
               name: pgsql-configs
               optional: false 
 
