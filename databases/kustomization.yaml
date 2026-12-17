@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - blog
   - image-catalog-cnpg.yaml
+  - ./blog/restore-db-test

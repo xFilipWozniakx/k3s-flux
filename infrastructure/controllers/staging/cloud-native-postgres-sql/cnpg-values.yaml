@@ -104,7 +104,7 @@ data:
       # for all the available options.
       
       data: {
-        WATCH_NAMESPACE: "blog-database,cnpg-system"
+        WATCH_NAMESPACE: "blog-database,cnpg-system,blog-database-restore"
       }
       
       # INHERITED_ANNOTATIONS: categories
