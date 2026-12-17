@@ -107,8 +107,8 @@ spec:
           # env variables to communicate with pgsql 
           envFrom:
             - secretRef:
-              name: pgsql-configs
-              optional: false 
+                name: pgsql-configs
+                optional: false 
 
       volumes:
         - name: nginx-confs
