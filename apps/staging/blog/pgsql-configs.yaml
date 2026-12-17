@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: pgsql-configs
+data:
+    DB_HOST: ENC[AES256_GCM,data:MuDNjpbl3gkpCvLU8l8ATBrFSjNBuXd1H8B5csV4OPLmF/WFEvdJ6Xz+QrDo255zRU4tf+5Rgc1Y8z8eGvBUak1syCw=,iv:h0TCfKQgAXyweEAjkh3gd8ZfB8NANCvevspQieKZvTc=,tag:hrsEc2xXML/76Vy6xyG2ew==,type:str]
+    DB_CONNECTION: ENC[AES256_GCM,data:XEtLg5ImNhw=,iv:r3Dngj9RZjDzAjz9P4QSrpSRcfzoLxdIZczUvML5vIw=,tag:hYLyfmYW+DNGXhJIvCorkw==,type:str]
+    DB_PORT: ENC[AES256_GCM,data:PBpPLBtBlzE=,iv:GgkFBp007H8bA7UJf9IHzCedLBpTIWqi0AGNVaIqi6w=,tag:z8Z2wRENU0kzQyEryNf+Tw==,type:str]
+    DB_DATABASE: ENC[AES256_GCM,data:zWAV0w==,iv:IwVEpdgv/E47vq3NoHVvH6KbJx87BrAGKsUpetZtu6Q=,tag:AJ4eg0s0ZXgiiou1t2Gucw==,type:str]
+    DB_USERNAME: ENC[AES256_GCM,data:aez7eQ==,iv:E9sqK9Wsdax1Ni3IJW2JjU6ueVd2GHjQ9dIj3uZlViI=,tag:7QUUuPCmFsD7vxC21FyDgA==,type:str]
+    DB_PASSWORD: ENC[AES256_GCM,data:M2iBh7SV5KHSJtbWDygw1xqIIsrD7BPZra79cRAOYqYW3UhCZRBYoPT7QJX+sLfcH4bTx3l9nWBDaQ5xCmVm9S8uUv1ASBvpkeGqdnfBGHiFPRIcCh6WZQ==,iv:E8OtvZo5kWZtIVZxZGrFn3ToPLF7TgLJbIg9+J1xLvA=,tag:i5Qsbh1TRuTRq7vWwRCFUg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB5U2FtUkxZTVNCblNudjlj
+            T0NlUkE4aUZ3TXFUOU9VNGduQlBGdXZyV2lNCmtad1ppZXNUSlE4Q0tJNHBEK244
+            NWhKa2twWE1rWFJleGdRR1hIbkJmc3MKLS0tIEM4U2VEM0twTVNyNndMWnRSMlBq
+            YmNkTENKYWhaVFdheDVSL0JVeDJGaEEKHarw3q0k82fDKFhlsiXsbR/UXE5al+eS
+            tFxyNAKKJyPQZcGxUi778c1VaDJkcCj2qqq9unek+bFZr6eyf1yZgg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age183ykmjvkndr0mps307aj9c200mrj30ga35cf6wwud53vypvlza8sa2pyu4
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-17T13:32:05Z"
+    mac: ENC[AES256_GCM,data:uo4G1d5BjOnnqIclRjEGP/IYr89U3qvDCz4a6uf0Nth/N4/ap8JSYGibFW9zgYeh9ATaYel9LWO+beL/OiGM7/qsZoH251uaVqp0kgJT0wo5+PWfl252UwUq73/kygbdU93zyHw5rzh+8PYKf4NeoDzQweMJ/5TnFmewrX/GNtY=,iv:7qVZP4/K2kvqg3lxZ5dOcJzVjn78fBW2MbGHLBDcCYo=,tag:wHf7fIzqvTbGqg1WTDfBGg==,type:str]
+    version: 3.13.3
