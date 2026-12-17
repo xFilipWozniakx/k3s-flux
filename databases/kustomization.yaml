@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
   - blog
   - image-catalog-cnpg.yaml
-  - ./blog/restore-db-test
+  #- ./blog/restore-db-test     # used for testing restoring process. ill delete WATCH_NAMESPACE from operator
+  #                             # so the same method wouldnt work without operator adjustment
