@@ -3,6 +3,10 @@ kind: Cluster
 metadata:
   name: blog-postgresql
 spec:
+  env: 
+    - name: TZ 
+      value: Europe/Oslo
+ 
   instances: 3
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
@@ -25,7 +29,6 @@ spec:
   postgresql:
     parameters:
       timezone: Europe/Oslo
-
 
   storage:
     size: 1Gi
