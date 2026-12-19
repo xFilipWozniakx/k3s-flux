@@ -1,4 +1,4 @@
-# /data/k3s+flux/apps/staging/blog/actions-runner-scale-set/hrr-rss.yaml
+# scale-set for blog-php-code 
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -44,3 +44,50 @@ spec:
           requests:
             storage: 1Gi
       kubernetesModeAdditionalRoleRules: [] 
+--- 
+# scale-set for blog-php-ai 
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gha-scale-set-blog-ai
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: gha-runner-scale-set
+      version: '0.15.x'
+      sourceRef:
+        kind: HelmRepository
+        name: actions-runner-scale-set
+      interval: 1h
+  releaseName: arc-ai
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  driftDetection:
+    mode: enabled
+    ignore:
+    - paths: ["/spec/replicas"]
+      target:
+        kind: Deployment
+  
+  values:
+    # PAT to access runners-repo-scoped 
+    githubConfigUrl: "https://github.com/xFilipWozniakx/blog-php-ai"
+    githubConfigSecret: php-ai-ar
+    # github_token: LITERAL_VALUE if mixed up causes errors 
+    scaleSetLabels: ['blog-ephemeral-runners-ai']
+    maxRunners: 3 
+    minRunners: 0 
+    runnerScaleSetName: "blog-runners-ai"
+    # storage 
+    containerMode:
+      type: "kubernetes"
+      kubernetesModeWorkVolumeClaim:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: "local-path"
+        resources:
+          requests:
+            storage: 1Gi
+      kubernetesModeAdditionalRoleRules: []
