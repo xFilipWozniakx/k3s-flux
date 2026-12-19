@@ -21,6 +21,11 @@ spec:
     initdb:
       database: app
       owner: app
+  
+  postgresql:
+    parameters:
+      timezone: Europe/Oslo
+
 
   storage:
     size: 1Gi
