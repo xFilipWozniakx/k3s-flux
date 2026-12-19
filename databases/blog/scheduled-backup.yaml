@@ -4,7 +4,7 @@ kind: ScheduledBackup
 metadata:
   name: backup-blog
 spec:
-  schedule: "0 5 12 * * *"  
+  schedule: "0 0 0 * * *"  
   target: prefer-standby
   backupOwnerReference: cluster
   cluster:
