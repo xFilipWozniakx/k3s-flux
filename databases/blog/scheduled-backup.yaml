@@ -1,0 +1,14 @@
+# s m h day-of-the-month month day-of-the-week
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: backup-blog
+spec:
+  schedule: "0 5 12 * * *"  
+  target: prefer-standby
+  backupOwnerReference: cluster
+  cluster:
+    name: blog-postgresql
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
