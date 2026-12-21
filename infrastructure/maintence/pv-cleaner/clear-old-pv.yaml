@@ -1,0 +1,26 @@
+# delete orphaned-pvs after blog-php-code update  
+apiVersion: batch/v1
+kind: CronJob 
+metadata:
+  name: pv-clean
+spec:
+  successfulJobsHistoryLimit: 10
+  failedJobsHistoryLimit: 5
+  schedule: "0 * * * *"
+  concurrencyPolicy: Forbid 
+  jobTemplate:
+    spec: 
+      backoffLimit: 2 
+      template:
+        spec: 
+          serviceAccountName: pv-cleaner
+          restartPolicy: Never 
+          containers:
+            - name: automated-cleaner 
+              image: ghcr.io/xfilipwozniakx/alpine.3.25.1-kubectl-cleaner:1.0.0
+              imagePullPolicy: IfNotPresent 
+              envFrom:
+              - secretRef:
+                  name: notifications-spec
+                  optional: false 
+              command: ["/home/cleaner/cleaner"]
