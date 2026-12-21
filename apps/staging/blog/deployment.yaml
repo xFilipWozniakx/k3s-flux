@@ -98,8 +98,6 @@ spec:
               mountPath: /etc/php-8.5/conf.d/fpm.ini
               subPath: fpm.ini 
               readOnly: true 
-            - name: db-space 
-              mountPath: /var/www/db
             - name: php-tmp 
               mountPath: /tmp
             - name: media 
@@ -139,10 +137,6 @@ spec:
           emptyDir: {} 
         - name: nginx-tmp
           emptyDir: {} 
-        - name: db-space
-          persistentVolumeClaim:
-            claimName: temp-db-pvc
-        
 
         # shared files 
         - name: shared-files
