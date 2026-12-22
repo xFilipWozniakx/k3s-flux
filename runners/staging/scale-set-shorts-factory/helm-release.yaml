@@ -29,8 +29,8 @@ spec:
     # PAT to access runners-repo-scoped
     githubConfigUrl: "https://github.com/xFilipWozniakx/shorts-factory"
     githubConfigSecret: shorts-factory-secret
-    scaleSetLabels: ["shorts-factory-runner"]
-    maxRunners: 3
+    scaleSetLabels: ["factory-runners"]
+    maxRunners: 10
     minRunners: 0
     runnerScaleSetName: "factory-runners"
     # storage
