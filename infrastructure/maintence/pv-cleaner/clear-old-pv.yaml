@@ -17,7 +17,7 @@ spec:
           restartPolicy: Never 
           containers:
             - name: automated-cleaner 
-              image: ghcr.io/xfilipwozniakx/alpine.3.25.1-kubectl-cleaner:1.0.0
+              image: ghcr.io/xfilipwozniakx/alpine.3.25.1-kubectl-cleaner:1.0.1
               imagePullPolicy: IfNotPresent 
               envFrom:
               - secretRef:
