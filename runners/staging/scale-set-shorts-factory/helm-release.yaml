@@ -1,0 +1,45 @@
+# scale-set for blog-php-code
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gha-scale-set-shorts-factory
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: gha-runner-scale-set
+      version: "0.15.x"
+      sourceRef:
+        kind: HelmRepository
+        name: actions-runner-scale-set
+      interval: 1h
+  releaseName: arc-shorts
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  driftDetection:
+    mode: enabled
+    ignore:
+      - paths: ["/spec/replicas"]
+        target:
+          kind: Deployment
+
+  values:
+    # PAT to access runners-repo-scoped
+    githubConfigUrl: "https://github.com/xFilipWozniakx/shorts-factory"
+    githubConfigSecret: shorts-factory-secret
+    scaleSetLabels: ["shorts-factory-runner"]
+    maxRunners: 3
+    minRunners: 0
+    runnerScaleSetName: "factory-runners"
+    # storage
+    containerMode:
+      type: "kubernetes"
+      kubernetesModeWorkVolumeClaim:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: "local-path"
+        resources:
+          requests:
+            storage: 1Gi
+      kubernetesModeAdditionalRoleRules: []
