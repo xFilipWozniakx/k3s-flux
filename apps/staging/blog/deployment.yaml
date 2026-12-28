@@ -18,8 +18,7 @@ spec:
         - name: dhi-io-creds
       containers:
         - name: nginx
-
-          securitycontext:
+          securityContext:
             runAsNonRoot: true
             runAsUser: 10001
             runAsGroup: 10001
@@ -75,7 +74,6 @@ spec:
               drop: 
                 - ALL 
 
-          replicas: 1 
           volumeMounts:
             - name: shared-files
               mountPath: /var/www/blog
@@ -100,12 +98,15 @@ spec:
               mountPath: /etc/php-8.5/conf.d/fpm.ini
               subPath: fpm.ini 
               readOnly: true 
-            - name: db-space 
-              mountPath: /var/www/db
             - name: php-tmp 
               mountPath: /tmp
             - name: media 
               mountPath: /var/www/media
+          # env variables to communicate with pgsql 
+          envFrom:
+            - secretRef:
+                name: pgsql-configs
+                optional: false 
 
       volumes:
         - name: nginx-confs
@@ -136,14 +137,11 @@ spec:
           emptyDir: {} 
         - name: nginx-tmp
           emptyDir: {} 
-        - name: db-space
-          persistentVolumeClaim:
-            claimName: temp-db-pvc
 
         # shared files 
         - name: shared-files
           persistentVolumeClaim: 
-            claimName: php-code-pvc-7f1a1e5
+            claimName: php-code-pvc-615be51
         - name: logs
           persistentVolumeClaim: 
             claimName: logs-pvc

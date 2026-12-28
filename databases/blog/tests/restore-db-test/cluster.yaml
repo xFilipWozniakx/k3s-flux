@@ -1,0 +1,29 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: cluster-restore
+  namespace: blog-database-restore 
+spec:
+  instances: 1
+  imagePullPolicy: IfNotPresent
+  bootstrap:
+    recovery:
+      source: blog-postgresql
+# i dont enable WAL in this case 
+#  plugins:
+#   - name: barman-cloud.cloudnative-pg.io
+#     isWALArchiver: true
+#     parameters:
+#       # Backup Object Store (push, read-write)
+#       barmanObjectName: s3-store-bis
+  externalClusters:
+    # name @.metadata.name from cluster.yaml
+  - name: blog-postgresql
+    plugin:
+      name: barman-cloud.cloudnative-pg.io
+      parameters:
+        # Recovery Object Store (pull, read-only)
+        barmanObjectName: s3-store
+        serverName: blog-postgresql
+  storage:
+    size: 1Gi

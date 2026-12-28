@@ -1,0 +1,21 @@
+apiVersion: v1
+data:
+    github_token: ENC[AES256_GCM,data:Ioc3uhq/C1ePc6/xlzYmw5TGPmVOjQbQxaXkXdb3+vinRpkLVU0Eq8aBfBEqiFDSIlo8kVL7ugClNihSr4Z6pA7Zo0qnmFeN/EMLlqBKnokb8RP/kJ1DfQ0FARJqj1vKKJX6uRNteclv2XX/ZMwZNnmT5E3jifcpXVyyRQ==,iv:iqnWUA/R1/POLHFMQVLor6TEoMtYG+ANeln5MxkqPfw=,tag:MD0xBr8ZkbTt4b9wDrPXGQ==,type:str]
+kind: Secret
+metadata:
+    name: php-ai-ar
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTaXhaMjRIdWIrbVlBU1Zs
+            SkxNZ2lvR1ZjdjhTcUU1M2JIaWxjSnJreDNnCmpCQ0E3dHI2Tkp2OXRLSHZLelJ1
+            UEZlVlBVUWx3YWtjcGIzclJzS243Vm8KLS0tIFp5aFN2WCt2dWdUbjRDdXA1aHJG
+            Wk1EREhiN01BVHpqanJDMmlLMXQxOTgKeodOwTkLHwMiQ1KoOMIrr/Snup7UusJp
+            XsZbd6LQFg194wcEcvWEa62NF6sswDWa+G1I+RE/LI5P/mi07/nNww==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age183ykmjvkndr0mps307aj9c200mrj30ga35cf6wwud53vypvlza8sa2pyu4
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-19T05:54:57Z"
+    mac: ENC[AES256_GCM,data:SVVdj8N4YmZKHDzpKuUXKcVo7RIap5qXxcVHceAysljAWeTQQDiPwolLCrXse+7Uoivd6Q9OFj7n3ZV5IkV9U6UWl6qZ5nSD3BSM2/C2inY4/0P4xzlEm8O5o+ysMWxUuVARQlrT/reEyhn7YcLR1jfUfYBKpj7RNJzn1iXEAvM=,iv:+ovpxKYa7ktzywUb2KZHo9+71i2dhFovxbSR3oeu0FU=,tag:CpPQw4b1HmsNp1PEeCsgMw==,type:str]
+    version: 3.13.3

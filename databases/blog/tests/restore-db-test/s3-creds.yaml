@@ -1,0 +1,23 @@
+apiVersion: v1
+data:
+    ACCESS_KEY_ID: ENC[AES256_GCM,data:zM19vpEfBwFLKKqe0PCinX3xjZGssWFNEUIUml9tAlCXtWbn,iv:szsTLYixM/0FEPf7w0ND3vXaaaQwjKmPU4MLGkZKpsE=,tag:nweyAKDMxkKlZWzdeCbZBQ==,type:str]
+    ACCESS_SECRET_KEY: ENC[AES256_GCM,data:b7s2qQTlWzyRqwwfPGfQTZX+M3Ef8fHx8uIBKEQzuO8+1gLPVwV9p/C1saqiHxDXPLT/YT+PcdhloZABCgHQ1jPnC7j4jaxJy91t95bz/juhJFOmfLS7Zg==,iv:elNaYlPIozp09TKnWvaGRQMBYNp0rBDMKNwgJ3SYghY=,tag:eliXTMlmz629EtJlFwpqFA==,type:str]
+kind: Secret
+metadata:
+    name: s3-creds
+    namespace: blog-database-restore
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNMzV1dVZkN2NjZEdFakdZ
+            YTkrV09WZlVaVzZnZ2w5em9MN1pNZWJWV0FnCjRyemxiK3F3aUNETmRma2wvV1d3
+            U21TUXZnTTJiSnU0UldKTVNlSUJmcXMKLS0tIE03cU82MnRqYldwVGNrY3lIZTFQ
+            VHdzeGozTC83MUs5bUlNbGhOc1FVY0kK+zAIssj4U1xgVyJ3zKFlmmQ0TME0bHMF
+            gof/jBhze/JALmvGQcw4bJbA8i9r7qo7XnMQskasNsCtVk450T7nmQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age183ykmjvkndr0mps307aj9c200mrj30ga35cf6wwud53vypvlza8sa2pyu4
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-17T05:45:03Z"
+    mac: ENC[AES256_GCM,data:OSp+21Pds4Ook33AHBtx/dsHiXhw/Q2rg4KI1wUmT8L/yu4cuLDPdS5YCljtwKW3+Fehgs0TZm9vdxN6sxfSFzKClaBPHHRB4oq49ittprEyVgk6/8hKnakujeYklqDDOAUo1iPHzZJZU2UZJwJiKKQx2ywuz0OtHFFMJ1Mt66U=,iv:LaIpxSXA4DXUW1MfVy5PUmpyPrv80LbpRG3NYJQCGJ0=,tag:z/yvhGrsNvTp5/hvpAVZlw==,type:str]
+    version: 3.13.3

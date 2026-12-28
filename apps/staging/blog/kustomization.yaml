@@ -18,3 +18,5 @@ resources:
   - pre-creation
   # runners access control
   - role-binding-runner-sa.yaml
+  # env variables for php image 
+  - pgsql-configs.yaml 

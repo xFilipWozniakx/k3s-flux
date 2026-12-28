@@ -8,4 +8,5 @@ resources:
   - token-php-blog.yaml
   - namespace.yaml
   - service-account.yaml 
+  - token-php-blog-ai.yaml
 

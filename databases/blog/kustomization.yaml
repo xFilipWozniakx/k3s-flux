@@ -7,3 +7,4 @@ resources:
   # token to communicate with garage bucket for my backups  
   - s3-creds.yaml
   - object-store.yaml
+  - scheduled-backup.yaml

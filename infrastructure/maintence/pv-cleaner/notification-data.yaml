@@ -1,0 +1,23 @@
+# data for notification app 
+apiVersion: v1
+data:
+    TOKEN: ENC[AES256_GCM,data:RkBLeXj0Sf+yj9jXXLkdr15hixZH7TcLqPnVTuro1+b+7osSGohL2r56/cU=,iv:Ii9hEcsvoMs2XXtS2Xea6lKuYk6aGYzBhpeIh67KeLg=,tag:7GrFlgj1zED8X/ILsfiDqQ==,type:str]
+    SERVER: ENC[AES256_GCM,data:niaB9GVPCJ70/gpJSFK6vf1VnX07AXN4kQYMgFo2vaYx49zgfynwvrbNzqEOB0AFa4TDLGhgjZU0gqJigUuxMgF63PMKBr6Z,iv:q+JBprUjCho1NTjls+HlTbo8snxTLYSHeXGE2fItvrs=,tag:QBRsK2g66b5h3Vy80BWsKA==,type:str]
+kind: Secret
+metadata:
+    name: notifications-spec
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSArdEs2V2RHQWlKMzZSaEd2
+            eW8xV3JSM0dtZjlZZzBEeXNlS05vMS84VmlzCnVuNEJkSnV0dEt3TzhvRHlrRVBU
+            cXlJS0hmc3pHZ3c2ejhENjJOb0EyekkKLS0tIG96UTlOd01MNCswaDhiK1BKNlMz
+            QksvRHVwRk45TWhuTDRwR1RjN0loU0EK2pMl26Rm5919idMSU/fdAVzHDyDTh0n4
+            +fffBMdwapWJCnsY7QAtGWjOwWNl4xrRrgnb4R8ScJjV8MlG1ghY9g==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age183ykmjvkndr0mps307aj9c200mrj30ga35cf6wwud53vypvlza8sa2pyu4
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-21T19:43:34Z"
+    mac: ENC[AES256_GCM,data:OO87b74Ip5/GxCZnuKAKRTOm72FZ7vJxY8dq2MW8J32bQstp2Sofl5Ikw8xNYNJ4auPKZbfPIKuMu1rkUiwgjXj7tOBpnSiXbDJBqJVL6vRqWMSwUauASwya8WKDmMRJf07qLl5r2FJMBaDY44nfCrFm6t6xUtK8HoDRXRGDCZM=,iv:0kR2Y8j5lcqqEoBeIFFP3/lv/xO1OMnj20eZdn9wg68=,tag:EjrslYSqa5q5fB4ydbz+WQ==,type:str]
+    version: 3.13.3
