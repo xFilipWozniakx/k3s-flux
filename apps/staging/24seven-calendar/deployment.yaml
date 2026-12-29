@@ -1,0 +1,33 @@
+# test deployment for self-hosted callendar app from ricky1989
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: callendar-app 
+  labels:
+    app: calendar-app 
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: calendar-app
+  template:
+    metadata:
+      labels:
+        app: calendar-app
+    spec:
+      containers:
+      - name: calendar-app
+        image: richy1989/24seven:0.5.9  
+        imagePullPolicy: IfNotPresent
+        env:
+            # schema: "Host=db;Port=5432;Database=${POSTGRES_DB:-calendarit};Username=${POSTGRES_USER:-calendarit};Password=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}"
+          - name: POSTGRES_CONNECTION
+            value: 
+          - name: JWT_SIGNING_KEY
+            value:  # required — min 32 chars
+
+              
+      volumes:
+      

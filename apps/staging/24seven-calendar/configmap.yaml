@@ -1,0 +1,55 @@
+apiVersion: v1 
+kind: ConfigMap 
+data: 
+      # --- Required (these make this Postgres stack run) ---
+      DATABASE_PROVIDER: Postgres
+      APPDATA_PATH: /appdata
+      # --- Optional (shown with their defaults; delete any line to accept the default) ---
+      ASPNETCORE_ENVIRONMENT: Production                    # optional (default Production)
+      APPLY_MIGRATIONS: "true"                             # optional (default true)
+      DISABLE_REGISTRATION: true  
+      AUTH_RATE_LIMIT_PER_MINUTE: 20   # optional (default 20)
+      # optional (default 1). Your reverse proxy talks to this container directly, so one hop is
+      # trusted when resolving the client IP the auth rate limit keys on.
+      FORWARDED_PROXY_HOPS: 1   # optional (default 1)
+      # optional (default Information). Log level (Serilog reads config; override per-namespace
+      # with Serilog__MinimumLevel__Override__<Namespace>). Console-only, to stdout, one short
+      # coloured line per request; set NO_COLOR=1 for plain text.
+      Serilog__MinimumLevel__Default: Information        # optional (default Information)
+      # optional — but required for self-service password-reset emails. The address reset links
+      # point at; never derived from the request (Host is a header anyone can set), so without
+      # this, reset emails aren't sent at all.
+      PUBLIC_BASE_URL: "https://calendar.filipwozniak.org"             # optional
+      # optional. Browser notifications (Web Push): unset, a key pair is generated on first
+      # start and persisted to the appdata volume (vapid.json), so it survives restarts. Set
+      # both to pin keys across separate deployments.
+      VAPID_PUBLIC_KEY:             # optional
+      VAPID_PRIVATE_KEY:           # optional
+      VAPID_SUBJECT: "specjalizacja321@gmail.com"   # optional
+      # Email (invitations + reminders) is sent through each user's own mail account,
+      # connected in-app under Settings → Email. MAIL_HOST_POLICY limits where those mail
+      # servers may point: private (internet + LAN), public, or any.
+      # Unset: public while sign-up is open (a stranger's mail server mustn't be your LAN),
+      # private once DISABLE_REGISTRATION=true.
+      MAIL_HOST_POLICY: private   # optional
+      # optional. The server's own mail account, for account mail only: activation links for
+      # new sign-ups (needs PUBLIC_BASE_URL) and password resets. Without it, the admin (the
+      # first account) activates new accounts in Settings, or you run
+      # `dotnet calendarITCore.dll activate-account <email>`.
+      SMTP_HOST:                           # optional
+      SMTP_PORT: 587                       # optional (default 587; 465 = TLS on connect)
+      SMTP_USE_SSL:                     # optional (default: true for port 465)
+      SMTP_USERNAME:                   # optional (empty = relay without login)
+      SMTP_PASSWORD:                   # optional
+      SMTP_FROM:                           # optional, e.g. "24seven <noreply@example.com>"
+      # optional (default 1200). Requests per account (per IP before sign-in) per minute,
+      # beyond the auth limit above; 0 = off. QUOTA_EVENTS / _TASKS / _CALENDARS /
+      # _SUBSCRIPTIONS / _CATEGORIES / _CONTACTS / _ADDRESS_BOOKS cap what one account
+      # stores (see .env.example).
+      API_RATE_LIMIT_PER_MINUTE: 1200
+      # optional. Networks your proxy connects from (e.g. 172.16.0.0/12): only they are believed
+      # about the client address. Unset = any direct peer (fine while only the proxy reaches us).
+      FORWARDED_TRUSTED_NETWORKS:
+      # The app runs as this unprivileged user; on start it takes ownership of /appdata.
+      PUID: 1654                             # optional (default 1654)
+      PGID: 1654                             # optional (default 1654)

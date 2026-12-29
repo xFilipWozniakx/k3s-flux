@@ -1,0 +1,36 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: 24seven-database
+spec:
+  env: 
+    - name: TZ 
+      value: Europe/Oslo
+ 
+  instances: 3
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+    major: 19
+
+  # takes extra CRD to work 
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true 
+      parameters: 
+        barmanObjectName: s3-store 
+
+  bootstrap: 
+    initdb:
+      database: app
+      owner: app
+  
+  postgresql:
+    parameters:
+      timezone: Europe/Oslo
+
+  storage:
+    size: 1Gi
+    # not necessairly do i have to mention but... 
+    storageClass: local-path
