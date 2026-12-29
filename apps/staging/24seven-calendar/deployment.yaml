@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: calendar-app
-        image: richy1989/24seven:0.5.9  
+        image: richy1989/24seven:0.14.0  
         imagePullPolicy: IfNotPresent
         env:
             # schema: "Host=db;Port=5432;Database=${POSTGRES_DB:-calendarit};Username=${POSTGRES_USER:-calendarit};Password=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}"
