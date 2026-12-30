@@ -15,7 +15,7 @@ spec:
         fsGroup: 10000
       containers:
       - name: ntfy
-        image: binwiederhier/ntfy:v2.39
+        image: binwiederhier/ntfy:v2.41
         args: ["serve"]
         resources:
           limits:
